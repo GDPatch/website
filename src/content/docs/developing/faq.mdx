@@ -1,8 +1,10 @@
 ---
-title: Why create GDPatch?
+title: FAQ
 sidebar:
-  order: 2.0
+  order: 3.0
 ---
+
+## Why create GDPatch?
 
 GDPatch is a sort-of "spiritual successor" to [GDWeave](https://github.com/NotNite/GDWeave), a mod loader created for the WEBFISHING community. I (NotNite) created GDWeave because I felt Godot's modding ecosystem was lacking compared to other ecosystems. (I took particular inspiration from other mod loaders I've used in the past: greetings to everyone behind [BepInEx](https://docs.bepinex.dev/index.html), [Fabric](https://fabricmc.net/), [Dalamud](https://github.com/goatcorp/Dalamud), [REFramework](https://reframework.praydog.com/), [YYToolkit](https://github.com/AurieFramework/YYToolkit), and [Lovely](https://github.com/ethangreen-dev/lovely-injector). Y'all rock! {`<3`})
 
@@ -15,3 +17,15 @@ Because of these issues, we decided to start working on GDPatch from scratch. Ou
 3. Operate outside of GDScript. Since #2 effectively forces us to patch game scripts before the pack file is even loaded, script patching has to be done without GDScript. We chose Lua for this as it's easily embeddable and has a short learning curve.
 
 I (NotNite) also suggest you [read my blog post](https://notnite.com/blog/gdpatch) about developing GDPatch, which discusses this topic more in depth.
+
+## I'm a game developer that wants to include GDPatch in my game.
+
+We **highly suggest you do not do this** for a few reasons:
+
+- GDPatch is designed in a very adversarial way and does not behave like a "traditional" Godot mod loader, so we think it's a bad fit for official modding support. GDPatch does not work within the Godot editor and does not have an API to manage mods at runtime. Since GDPatch functions via external function hooking, it may trip false positives in users' antivirus software when shipped with your game.
+- GDPatch mods can replace assets in the original game, which isn't always the right paradigm. For an official modding API focused on user-generated content (e.g. a custom level system), a "mod" would be new assets that can be loaded and unloaded arbitrarily at runtime without side effects.
+- GDPatch, like Godot itself, does not have any sandboxing capabilities. Mods written with GDPatch can execute arbitrary GDScript, and thus potentially execute malicious code outside of the game process.
+  - For some games, this might be overkill for an official modding API; implementing your own asset loader that can better handle untrusted data (e.g. parsing some JSON files) is both safer for your users and likely a better choice.
+  - If you're implement a modding API for your game that can execute arbitrary code (regardless of if it uses GDPatch), *please* make sure the user is aware they are installing mods at their own risk (e.g. a prompt they must confirm to enable mods), and be wary of any potential liability from endorsing third party modding communities.
+
+If you are *absolutely* set with encouraging your community to use GDPatch, we ask you direct users to install it themselves instead of bundling it with your game, so that they can always obtain the most up to date version.
