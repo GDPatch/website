@@ -157,7 +157,7 @@ print("Mod directory: " .. mod_directory)
   - `section`: `string`
   - `option`: `string`
 
-Returns the value saved in the config file, or the default value [specified in the manifest](/getting-started/#gdpatch_modtoml) if set. If `mod_id` is nil, it will fall back to your mod ID.
+Returns the value saved in the config file, or the default value [specified in the manifest](/modding/getting-started/#gdpatch_modtoml) if set. If `mod_id` is nil, it will fall back to your mod ID.
 
 ```lua title="Example"
 local option = GDPatch.get_config_option(nil, "section_id", "option_id")
